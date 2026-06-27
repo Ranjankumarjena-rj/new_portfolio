@@ -433,10 +433,25 @@
         </div>
       </div>
 
-      <div class="project-card project-card--add">
-        <div class="add-icon">+</div>
-        <p class="add-text">More projects coming soon</p>
-        <p class="add-hint">Copy a <code>project-card</code> block &amp; create matching <code>pages/project-*.html</code></p>
+      <div class="project-card">
+       <div class="project-header">
+        <div class="project-status"><span class="dot green"></span>Production</div>
+         <span class="project-num">03</span>
+        </div>
+       <h4 class="project-title">AWS Cloud Cost Optimization — Stale Resource Cleanup</h4>
+         <p class="project-desc">Lambda-based automation that identifies and removes unused AWS resources — orphaned EBS snapshots, unattached volumes older than 1 year, idle NAT Gateways, and S3 objects archived to Glacier — reducing monthly cloud spend automatically.</p>
+          <div class="project-tags">
+    <span>AWS Lambda</span><span>EC2</span><span>EBS</span>
+    <span>S3</span><span>NAT Gateway</span><span>Boto3</span>
+    <span>Python</span><span>IAM</span><span>EventBridge</span>
+  </div>
+  <div class="project-footer">
+    <div class="project-highlights">
+        <span>↓ Idle NAT GW cost ~$32/mo</span>
+          <span>Auto Glacier archival</span>
+           </div>
+          <a href="pages/project-cost-optimization.html" class="btn-detail">Full Details →</a>
+        </div>
       </div>
 
     </div>
