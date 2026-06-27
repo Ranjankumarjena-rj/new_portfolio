@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS Cost Optimization — Ranjan Kumar Jena</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/detail.css" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="nav-brand">RKJ<span class="accent">.</span></a>
+      <nav>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <a href="mailto:ranjankumarjena.rjs@gmail.com" class="btn-nav">Hire Me</a>
+    </div>
+  </header>
+
+  <!-- DETAIL HERO -->
+  <section class="detail-hero">
+    <div class="container">
+      <a href="../index.html#projects" class="detail-back">← Back to Projects</a>
+      <div class="project-status" style="margin-bottom:.75rem;">
+        <span class="dot green"></span>
+        <span style="font-family:var(--font-mono);font-size:.68rem;color:var(--green);letter-spacing:.06em;">Production · AWS Automation</span>
+      </div>
+      <h1>AWS Cloud Cost Optimization — Stale Resource Cleanup</h1>
+      <div class="detail-meta">
+        <div class="detail-meta-item">
+          <span class="detail-meta-label">Type</span>
+          <span class="detail-meta-value">Serverless Automation</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="detail-meta-label">Role</span>
+          <span class="detail-meta-value">Cloud & DevOps Engineer</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="detail-meta-label">Runtime</span>
+          <span class="detail-meta-value">AWS Lambda · Python 3.11</span>
+        </div>
+        <div class="detail-meta-item">
+          <span class="detail-meta-label">Schedule</span>
+          <span class="detail-meta-value">EventBridge · Monthly</span>
+        </div>
+      </div>
+      <div class="detail-hero-tags">
+        <span>AWS Lambda</span><span>EC2</span><span>EBS</span>
+        <span>S3 Glacier</span><span>NAT Gateway</span><span>Boto3</span>
+        <span>Python</span><span>IAM</span><span>EventBridge</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BODY -->
+  <div class="detail-body">
+    <div class="container">
+      <main class="detail-main">
+
+        <!-- OVERVIEW -->
+        <div class="detail-section">
+          <h2>Project Overview</h2>
+          <p>
+            AWS accounts accumulate stale resources over time — snapshots nobody remembers taking,
+            volumes sitting detached for months, NAT Gateways attached to nothing, S3 objects
+            untouched for years. This Lambda function automatically identifies and cleans up
+            those resources on a monthly schedule, reducing cloud spend without any manual effort.
+          </p>
+        </div>
+
+        <!-- METRICS -->
+        <div class="detail-section">
+          <h2>Key Metrics</h2>
+          <div class="metrics-row">
+            <div class="metric-box">
+              <span class="metric-val">~$32</span>
+              <span class="metric-lbl">Saved per idle NAT GW/mo</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-val">4</span>
+              <span class="metric-lbl">Resource types cleaned</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-val">100%</span>
+              <span class="metric-lbl">Serverless · Zero infra</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-val">Auto</span>
+              <span class="metric-lbl">Monthly EventBridge trigger</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KEY CONTRIBUTIONS -->
+        <div class="detail-section">
+          <h2>What It Does</h2>
+          <ul>
+            <li>
+              <strong>EBS Snapshot Cleanup:</strong> Scans all account-owned snapshots. Deletes any
+              snapshot older than 1 year where the associated volume no longer exists, is unattached,
+              or was never linked to a volume.
+            </li>
+            <li>
+              <strong>Unused Volume Deletion:</strong> Finds all EBS volumes in <code>available</code>
+              state (not attached to any instance) and deletes those created more than 365 days ago.
+            </li>
+            <li>
+              <strong>NAT Gateway Cleanup:</strong> Checks every route table in the account and
+              removes any NAT Gateway that isn't referenced in any route — eliminating idle charges
+              of ~$32/month per gateway.
+            </li>
+            <li>
+              <strong>S3 Glacier Migration:</strong> Scans all S3 buckets and moves objects not
+              modified in over a year to S3 Glacier storage class, cutting storage costs significantly
+              for cold data without deleting it.
+            </li>
+          </ul>
+        </div>
+
+        <!-- ARCHITECTURE -->
+        <div class="detail-section">
+          <h2>Architecture</h2>
+          <ul>
+            <li>Single Lambda function triggered monthly via <strong>EventBridge</strong> cron schedule</li>
+            <li>Uses <strong>Boto3</strong> EC2 and S3 clients to scan and act on resources</li>
+            <li>IAM role scoped to minimum required permissions across EC2, S3, and NAT Gateway APIs</li>
+            <li>All actions logged to <strong>CloudWatch Logs</strong> with resource IDs and reasons</li>
+          </ul>
+        </div>
+
+      </main>
+
+      <!-- SIDEBAR -->
+      <div class="sidebar-card">
+  <h3>Repository</h3>
+  <a href="https://github.com/Ranjankumarjena-rj/cost-optimization-lambda.git"
+   target="_blank" rel="noopener"
+   style="display:inline-block; margin-top:.5rem; padding:.65rem 1.4rem;
+          background:#6c47ff; color:#fff; font-weight:600;
+          border-radius:8px; text-decoration:none; font-size:.9rem;
+          letter-spacing:.02em; transition:background .2s;"
+   onmouseover="this.style.background='#5535d4'"
+   onmouseout="this.style.background='#6c47ff'">
+  ⭐ View on GitHub →
+</a>
+</div>
+        <div class="sidebar-card">
+          <h3>Tech Stack</h3>
+          <ul class="sidebar-list">
+            <li>Python 3.11</li>
+            <li>AWS Lambda</li>
+            <li>Boto3</li>
+            <li>EventBridge</li>
+            <li>EC2 / EBS / S3</li>
+            <li>NAT Gateway</li>
+            <li>IAM</li>
+            <li>CloudWatch Logs</li>
+          </ul>
+        </div>
+        <div class="sidebar-card">
+          <h3>Highlights</h3>
+          <ul class="sidebar-list">
+            <li>Fully serverless — no EC2 needed</li>
+            <li>Runs automatically every month</li>
+            <li>Handles 4 resource types in one function</li>
+            <li>S3 Glacier migration preserves data</li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+</body>
+</html>
