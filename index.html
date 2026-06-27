@@ -36,6 +36,37 @@
   <div class="container hero-layout">
 
     <div class="hero-left">
+     <!-- NAME + SKILLS BLOCK -->
+<div style="margin-bottom:2rem;">
+  <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;">
+    <span style="width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block;animation:pulse 2s infinite;"></span>
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.1em;color:#22c55e;">AVAILABLE FOR OPPORTUNITIES</span>
+  </div>
+
+  <h1 style="font-size:clamp(2.8rem,6vw,5rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:.6rem;">Ranjan Kumar Jena</h1>
+
+  <!-- TYPING role -->
+  <div style="font-size:1.3rem;font-weight:500;color:#666;margin-bottom:1.5rem;min-height:2rem;">
+    <span id="typing-text"></span><span style="color:#6c47ff;animation:blink .75s step-end infinite;">|</span>
+  </div>
+
+  <!-- SKILLS PILLS -->
+  <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem;">
+    <span style="border:1px solid #e0e0e0;border-radius:40px;padding:.3rem .85rem;font-size:.78rem;font-family:'IBM Plex Mono',monospace;color:#555;">AWS</span>
+    <span style="border:1px solid #e0e0e0;border-radius:40px;padding:.3rem .85rem;font-size:.78rem;font-family:'IBM Plex Mono',monospace;color:#555;">Jenkins</span>
+    <span style="border:1px solid #e0e0e0;border-radius:40px;padding:.3rem .85rem;font-size:.78rem;font-family:'IBM Plex Mono',monospace;color:#555;">Docker</span>
+    <span style="border:1px solid #e0e0e0;border-radius:40px;padding:.3rem .85rem;font-size:.78rem;font-family:'IBM Plex Mono',monospace;color:#555;">Kubernetes</span>
+    <span style="border:1px solid #e0e0e0;border-radius:40px;padding:.3rem .85rem;font-size:.78rem;font-family:'IBM Plex Mono',monospace;color:#555;">Terraform</span>
+    <span style="border:1px solid #e0e0e0;border-radius:40px;padding:.3rem .85rem;font-size:.78rem;font-family:'IBM Plex Mono',monospace;color:#555;">Ansible</span>
+    <span style="border:1px solid #e0e0e0;border-radius:40px;padding:.3rem .85rem;font-size:.78rem;font-family:'IBM Plex Mono',monospace;color:#555;">ArgoCD</span>
+    <span style="border:1px solid #e0e0e0;border-radius:40px;padding:.3rem .85rem;font-size:.78rem;font-family:'IBM Plex Mono',monospace;color:#555;">Prometheus</span>
+    <span style="border:1px solid #e0e0e0;border-radius:40px;padding:.3rem .85rem;font-size:.78rem;font-family:'IBM Plex Mono',monospace;color:#555;">Grafana</span>
+    <span style="border:1px solid #e0e0e0;border-radius:40px;padding:.3rem .85rem;font-size:.78rem;font-family:'IBM Plex Mono',monospace;color:#555;">Helm</span>
+    <span style="border:1px solid #e0e0e0;border-radius:40px;padding:.3rem .85rem;font-size:.78rem;font-family:'IBM Plex Mono',monospace;color:#555;">Linux</span>
+    <span style="border:1px solid #e0e0e0;border-radius:40px;padding:.3rem .85rem;font-size:.78rem;font-family:'IBM Plex Mono',monospace;color:#555;">Python</span>
+    <span style="border:1px solid #e0e0e0;border-radius:40px;padding:.3rem .85rem;font-size:.78rem;font-family:'IBM Plex Mono',monospace;color:#555;">Bash</span>
+  </div>
+</div>
       <div class="hero-eyebrow">
         <span class="eyebrow-tag">DEVOPS &amp; CLOUD ENGINEER</span>
       </div>
@@ -54,8 +85,6 @@
       </div>
       <div class="hero-meta">
         <span><span class="dot green"></span>Available</span>
-        <span>Bhubaneswar, Odisha</span>
-        <span>Open to Relocation</span>
       </div>
     </div>
 
@@ -431,7 +460,6 @@
     <div class="contact-items">
       <div class="contact-item"><span class="contact-label">Email</span><a href="mailto:ranjankumarjena.rjs@gmail.com">ranjankumarjena.rjs@gmail.com</a></div>
       <div class="contact-item"><span class="contact-label">Phone</span><a href="tel:+919114501488">+91 91145 01488</a></div>
-      <div class="contact-item"><span class="contact-label">Location</span><span>Bhubaneswar, Odisha — Open to Relocation</span></div>
       <div class="contact-item"><span class="contact-label">GitHub</span><a href="https://github.com/Ranjankumarjena-rj" target="_blank">github.com/Ranjankumarjena-rj</a></div>
       <div class="contact-item"><span class="contact-label">LinkedIn</span><a href="https://linkedin.com/in/ranjankumarjena" target="_blank">linkedin.com/in/ranjankumarjena</a></div>
     </div>
@@ -450,5 +478,22 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script>
+  const roles = ["DevOps & Cloud Engineer","AWS Infrastructure Engineer","Kubernetes & Docker Expert","CI/CD Pipeline Engineer","Terraform & Ansible Practitioner"];
+  let ri=0,ci=0,del=false;
+  const el=document.getElementById('typing-text');
+  function type(){
+    const w=roles[ri];
+    el.textContent=del?w.slice(0,ci--):w.slice(0,ci++);
+    if(!del&&ci>w.length){setTimeout(()=>del=true,1500);}
+    if(del&&ci<0){del=false;ri=(ri+1)%roles.length;ci=0;}
+    setTimeout(type,del?40:80);
+  }
+  type();
+</script>
+<style>
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+</style>
 </body>
 </html>
